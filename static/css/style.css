@@ -1,0 +1,380 @@
+/* ================================
+   GLOBAL STYLES
+================================ */
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: #f9fafb;
+    color: #333;
+  }
+  
+  /* Links reset */
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  /* ================================
+     NAVBAR
+  ================================ */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #4a90e2;   /* lighter blue */
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  
+  .logo {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+    cursor: pointer;
+  }
+  
+  .navbar-left a {
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  .navbar-left a:hover {
+    color: #e0f0ff;
+  }
+  
+  /* Dropdown */
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 120px;
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+    z-index: 1;
+  }
+  
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+  .dropdown-content a {
+    color: #333;
+    padding: 10px;
+    text-decoration: none;
+    display: block;
+  }
+  
+  .dropdown-content a:hover {
+    background-color: #f1f1f1;
+  }
+  
+  
+  .navbar-center input {
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    width: 350px;
+    font-size: 16px;
+  }
+  
+  .navbar-right {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+  }
+  
+  .btn.create {
+    background: #f0f0f0;
+    color: #333;
+  }
+  
+  .btn.create:hover {
+    background: #ddd;
+  }
+  
+  .btn.login {
+    background: #1d4ed8;
+    color: white;
+  }
+  
+  .btn.login:hover {
+    background: #2563eb;
+  }
+  
+  /* ================================
+     HERO SECTION
+  ================================ */
+  .hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: #f0f6ff;
+  }
+  
+  .hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+  }
+  
+  .hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+  
+  .signup-btn {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .signup-btn:hover {
+    background: #357ac8;
+  }
+  
+  /* ================================
+     FEATURE CARDS
+  ================================ */
+  .features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 40px;
+    flex-wrap: wrap;
+  }
+  
+  .feature-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    min-height: 300px;
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+  }
+  
+  .feature-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+  
+  .feature-card p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+  }
+  
+  .feature-card button {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+  
+  .feature-card button:hover {
+    background: #357ac8;
+  }
+
+  /* Unique background colors for each card */
+.feature-card.flashcards {
+    background: #fdf0ff; /* light purple */
+  }
+  
+  .feature-card.quizzes {
+    background: #e8f9f1; /* light green */
+  }
+  
+  .feature-card.chatbot {
+    background: #f0f6ff; /* light blue */
+  }
+  
+  /* ================================
+     ABOUT US SECTION
+  ================================ */
+  .about {
+    background: #f8f9fa;
+    padding: 60px 20px;
+
+  }
+  
+  .about h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .about p {
+    font-size: 18px;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+
+  form {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  margin: 20px auto;
+  gap: 10px;
+}
+
+form input {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  background: #4a90e2;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background: #357ac8;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: 20px auto;
+    gap: 10px;
+  }
+  
+  form input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  form button {
+    background: #4a90e2;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  form button:hover {
+    background: #357ac8;
+  }
+  
+
+  /* Auth Pages */
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  
+  .auth-container h2 {
+    margin-bottom: 10px;
+    color: #4a90e2;
+  }
+  
+  .auth-container p {
+    margin-bottom: 20px;
+    color: #555;
+  }
+  
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .auth-form input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  
+  .auth-btn {
+    background: #4a90e2;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .auth-btn:hover {
+    background: #357ac8;
+  }
+  
+  .switch-auth {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  
+  .switch-auth a {
+    color: #4a90e2;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  
+  .switch-auth a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Flash messages */
+  .alert {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  
+  .alert-success { background: #d1fae5; color: #065f46; }
+  .alert-danger { background: #fee2e2; color: #991b1b; }
+  

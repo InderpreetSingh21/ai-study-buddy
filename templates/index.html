@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Buddy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <h2 class="logo">AI Study Buddy</h2>
+      <div class="dropdown">
+        <a href="#">Study Tools ▾</a>
+        <div class="dropdown-content">
+            <a href="{{ url_for('flashcards_page') }}">Flashcards</a>
+            <a href="{{ url_for('quiz_page') }}">Quizzes</a>
+            <a href="{{ url_for('chat_page') }}">Chat</a>
+
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="navbar-center">
+      <input type="text" placeholder="Find it faster with a search...">
+    </div>
+
+    <div class="navbar-right">
+        {% if current_user.is_authenticated %}
+          <div class="dropdown">
+            <button class="btn">{{ current_user.username }} ▼</button>
+            <div class="dropdown-content">
+              <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+          </div>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn login">Log In</a>
+            <a href="{{ url_for('register') }}" class="btn">Sign Up</a>
+        {% endif %}
+      </div>
+
+    
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>How do you want to study?</h1>
+    <p>Master your learning with flashcards, quizzes, and AI-powered tools.</p>
+    <a href="{{ url_for('register') }}" class="signup-btn">Sign up for free</a>
+  </div>
+
+  <!-- Features Section -->
+  <section class="features">
+    <a href="/flashcards" class="feature-card flashcards">
+      <h3>Flashcards</h3>
+      <p>Quickly generate flashcards from your notes and study smarter.</p>
+      <button class="feature-btn">Try it out</button>
+    </a>
+
+    <a href="/quiz" class="feature-card quizzes">
+      <h3>Quizzes</h3>
+      <p>Turn your notes into interactive quizzes to test yourself anytime.</p>
+      <button class="feature-btn">Get started</button>
+    </a>
+
+    <a href="/chat" class="feature-card chatbot">
+      
+      <h3>AI Chatbot</h3>
+      <p>Ask questions and get instant answers with your AI study buddy.</p>
+      <button class="feature-btn">Chat now</button>
+    </a>
+  </section>
+
+  <!-- About Us Section -->
+  <footer class="about">
+    <h2>About Us</h2>
+    <p>AI Study Buddy helps students learn smarter with flashcards, quizzes, and an AI-powered chatbot. 
+       Our mission is to make studying easier, more fun, and personalized for every student.</p>
+  </footer>
+</body>
+</html>
+

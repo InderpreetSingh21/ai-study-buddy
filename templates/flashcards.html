@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Flashcards</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #f1f8e9); /* light colorful */
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 700;       /* bold */
+      font-size: 2.5rem;      /* bigger */
+      color: #2c3e50;
+    }
+
+    textarea {
+      width: 100%;
+      height: 300px;          /* longer textarea */
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+    }
+
+    #flashcardsContainer {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* wider */
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    /* Flashcard styles */
+    .flashcard {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      padding-top: 220px; /* taller */
+      transform-style: preserve-3d;
+      transition: transform 0.8s ease;
+    }
+
+    .flashcard.flip .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      padding: 25px;
+      backface-visibility: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 20px;         /* better font size */
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .flashcard-front {
+  background: linear-gradient(135deg, #ffe6eb, #ffd6e0); /* lighter pink */
+  color: #2c3e50;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  color: #1a237e;
+  font-weight: 600;
+}
+
+
+    .empty-state {
+      text-align: center;
+      font-style: italic;
+      color: #777;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🃏 Generate Flashcards</h1>
+
+  <!-- Notes input -->
+  <textarea id="notesInput" placeholder="Paste your study notes here..."></textarea>
+
+  <!-- Buttons -->
+  <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 15px;">
+    <button id="generateBtn">Generate</button>
+    <button id="clearBtn" style="background: #e74c3c;">Clear</button>
+    <button onclick="window.location.href='/'" style="background: #7f8c8d;">Back</button>
+  </div>
+
+  <!-- Flashcards output -->
+  <div id="flashcardsContainer"></div>
+  <div id="emptyState" class="empty-state">No flashcards yet. Paste notes and click Generate.</div>
+
+  <script>
+    const container = document.querySelector("#flashcardsContainer");
+    const emptyState = document.querySelector("#emptyState");
+
+    document.querySelector("#generateBtn").addEventListener("click", async () => {
+      const notes = document.querySelector("#notesInput").value;
+
+      try {
+        const response = await fetch("/api/flashcards", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ notes: notes })
+        });
+
+        const data = await response.json();
+
+        container.innerHTML = "";
+        if (data.flashcards && data.flashcards.length > 0) {
+          emptyState.style.display = "none";
+          data.flashcards.forEach(card => {
+            const cardEl = document.createElement("div");
+            cardEl.classList.add("flashcard");
+            cardEl.innerHTML = `
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><strong>Q:</strong><br>${card.question}</div>
+                <div class="flashcard-back"><strong>A:</strong><br>${card.answer}</div>
+              </div>
+            `;
+            cardEl.addEventListener("click", () => cardEl.classList.toggle("flip"));
+            container.appendChild(cardEl);
+          });
+        } else {
+          emptyState.style.display = "block";
+        }
+      } catch (err) {
+        console.error("Error generating flashcards:", err);
+      }
+    });
+
+    document.querySelector("#clearBtn").addEventListener("click", () => {
+      container.innerHTML = "";
+      emptyState.style.display = "block";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Quiz</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee); /* light neutral gradient */
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: #2c3e50;
+    }
+
+    textarea {
+      width: 100%;
+      height: 300px;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: 600;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin: 5px;
+    }
+    button:hover {
+      background: #219150;
+      transform: translateY(-2px);
+    }
+
+    #quizContainer {
+      margin-top: 25px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .quiz-question {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .quiz-question h3 {
+      margin-top: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .quiz-options {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+    }
+
+    .quiz-options li {
+      background: #ecf0f1;
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .quiz-options li:hover {
+      background: #d0e6d0;
+    }
+
+    .quiz-options li.correct {
+      background: #2ecc71 !important;
+      color: white;
+    }
+
+    .quiz-options li.wrong {
+      background: #e74c3c !important;
+      color: white;
+    }
+
+    #score {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 Generate Quiz</h1>
+
+  <!-- Notes input -->
+  <textarea id="notesInput" placeholder="Paste your study notes here..."></textarea>
+
+  <!-- Buttons -->
+  <div style="text-align:center;">
+    <button id="generateBtn">Generate Quiz</button>
+    <button onclick="window.location.href='/'" style="background:#7f8c8d;">Back</button>
+  </div>
+
+  <!-- Quiz output -->
+  <div id="quizContainer"></div>
+  <div id="score"></div>
+  <div class="actions" id="actions"></div>
+
+  <script>
+    const container = document.querySelector("#quizContainer");
+    const scoreDiv = document.querySelector("#score");
+    const actionsDiv = document.querySelector("#actions");
+    let currentQuiz = [];
+    let score = 0;
+    let answered = 0;
+
+    document.querySelector("#generateBtn").addEventListener("click", async () => {
+      const notes = document.querySelector("#notesInput").value;
+      score = 0;
+      answered = 0;
+      scoreDiv.innerHTML = "";
+      actionsDiv.innerHTML = "";
+
+      try {
+        const response = await fetch("/api/quiz", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ notes: notes })
+        });
+
+        const data = await response.json();
+        currentQuiz = data.quiz || [];
+
+        container.innerHTML = "";
+        if (currentQuiz.length > 0) {
+          currentQuiz.forEach((q, index) => {
+            const div = document.createElement("div");
+            div.classList.add("quiz-question");
+            div.innerHTML = `
+              <h3>Q${index + 1}: ${q.question}</h3>
+              <ul class="quiz-options">
+                ${q.options.map(opt => `<li data-answer="${q.answer}">${opt}</li>`).join("")}
+              </ul>
+            `;
+            container.appendChild(div);
+          });
+
+          // add click events for answers
+          document.querySelectorAll(".quiz-options li").forEach(li => {
+            li.addEventListener("click", () => {
+              if (li.classList.contains("correct") || li.classList.contains("wrong")) return; // prevent double click
+              const correct = li.dataset.answer;
+              answered++;
+              if (li.innerText === correct) {
+                li.classList.add("correct");
+                score++;
+              } else {
+                li.classList.add("wrong");
+                // highlight the correct answer too
+                li.parentElement.querySelectorAll("li").forEach(opt => {
+                  if (opt.innerText === correct) opt.classList.add("correct");
+                });
+              }
+
+              // show score if finished
+              if (answered === currentQuiz.length) {
+                scoreDiv.innerHTML = `✅ You scored ${score} / ${currentQuiz.length}`;
+                actionsDiv.innerHTML = `
+                  <button onclick="retryQuiz()">Retry</button>
+                  <button id="regenerateBtn">Regenerate</button>
+                `;
+                document.querySelector("#regenerateBtn").addEventListener("click", () => {
+                  document.querySelector("#generateBtn").click();
+                });
+              }
+            });
+          });
+        } else {
+          container.innerHTML = "<p style='text-align:center; font-style:italic;'>No quiz generated.</p>";
+        }
+      } catch (err) {
+        console.error("Error generating quiz:", err);
+      }
+    });
+
+    function retryQuiz() {
+      score = 0;
+      answered = 0;
+      scoreDiv.innerHTML = "";
+      actionsDiv.innerHTML = "";
+      // re-render current quiz
+      container.innerHTML = "";
+      currentQuiz.forEach((q, index) => {
+        const div = document.createElement("div");
+        div.classList.add("quiz-question");
+        div.innerHTML = `
+          <h3>Q${index + 1}: ${q.question}</h3>
+          <ul class="quiz-options">
+            ${q.options.map(opt => `<li data-answer="${q.answer}">${opt}</li>`).join("")}
+          </ul>
+        `;
+        container.appendChild(div);
+      });
+
+      document.querySelectorAll(".quiz-options li").forEach(li => {
+        li.addEventListener("click", () => {
+          if (li.classList.contains("correct") || li.classList.contains("wrong")) return;
+          const correct = li.dataset.answer;
+          answered++;
+          if (li.innerText === correct) {
+            li.classList.add("correct");
+            score++;
+          } else {
+            li.classList.add("wrong");
+            li.parentElement.querySelectorAll("li").forEach(opt => {
+              if (opt.innerText === correct) opt.classList.add("correct");
+            });
+          }
+
+          if (answered === currentQuiz.length) {
+            scoreDiv.innerHTML = `✅ You scored ${score} / ${currentQuiz.length}`;
+            actionsDiv.innerHTML = `
+              <button onclick="retryQuiz()">Retry</button>
+              <button id="regenerateBtn">Regenerate</button>
+            `;
+            document.querySelector("#regenerateBtn").addEventListener("click", () => {
+              document.querySelector("#generateBtn").click();
+            });
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
